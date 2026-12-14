@@ -1,5 +1,5 @@
 class Character:
-    # Initialize character attributes
+    # Initialize all five attributes for a new character
     def __init__(self, name, role, attack_power):
         self.name = name
         self.role = role
@@ -7,11 +7,12 @@ class Character:
         self.health = 100
         self.potions = 2
 
-    # Display current profile stats
+    # Display the character's current stats
     def show_info(self):
         print(f"{self.name} | {self.role.capitalize()} | Health {self.health}/100 | Attack {self.attack_power} | Potions {self.potions}")
 
-    # Handle attacking target object
+    # Attack another character. Uses the target object to check target.health
+    # and subtract self.attack_power from it.
     def attack(self, target):
         if self.health <= 0:
             print(f"{self.name} is knocked out and cannot attack.")
@@ -24,7 +25,7 @@ class Character:
             if target.health == 0:
                 print(f"{target.name} was knocked out!")
 
-    # Restore health using potion
+    # Restore 25 health using a potion if the character is alive, hurt, and has potions
     def use_potion(self):
         if self.health <= 0:
             print("Cannot use potion while knocked out.")
@@ -37,7 +38,7 @@ class Character:
             self.health = min(100, self.health + 25)
             print(f"Used potion. Health: {self.health}, Potions: {self.potions}")
 
-    # Increase attack power stats
+    # Increase attack power by 5 up to 50 if the character is not knocked out
     def train(self):
         if self.health <= 0:
             print("Must rest before training.")
@@ -45,18 +46,20 @@ class Character:
             self.attack_power = min(50, self.attack_power + 5)
             print(f"Training complete. New attack power: {self.attack_power}")
 
-    # Recover health from injury
+    # Recover 30 health up to 100, works even if knocked out
     def rest(self):
         self.health = min(100, self.health + 30)
         print(f"{self.name} rested. Current health: {self.health}")
 
-    # Update name if not blank
+    # Update the character's name as long as it isn't blank
     def change_name(self, new_name):
         clean_name = new_name.strip()
         if clean_name:
             self.name = clean_name
+        else:
+            print("Name cannot be blank.")
 
-    # Validate and set new role
+    # Validate and update the character's role
     def change_role(self, new_role):
         clean_role = new_role.strip().lower()
         if clean_role in ["warrior", "mage", "archer"]:
@@ -64,9 +67,9 @@ class Character:
         else:
             print("Invalid role.")
 
-    # Update power if within range
+    # Update attack power if it is a whole number between 1 and 50
     def change_attack_power(self, new_power):
-        if 1 <= new_power <= 50:
+        if isinstance(new_power, int) and 1 <= new_power <= 50:
             self.attack_power = new_power
         else:
             print("Invalid attack power.")
